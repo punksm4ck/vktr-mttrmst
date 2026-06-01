@@ -1,0 +1,3 @@
+httpx>=0.27.0
+slack-bolt>=1.21.0
+mattermostdriver>=7.3.2

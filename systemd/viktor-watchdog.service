@@ -1,0 +1,8 @@
+# /etc/systemd/system/viktor-watchdog.service
+[Unit]
+Description=Viktor-OSS health watchdog (oneshot, triggered by timer)
+After=viktor-bot.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/viktor/scripts/viktor-watchdog.sh

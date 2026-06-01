@@ -1,0 +1,24 @@
+# /etc/systemd/system/viktor-stack.service
+# Manages the Mattermost + Postgres Docker stack. systemd handles boot-start
+# and restart-on-failure (self-healing layer 1).
+
+[Unit]
+Description=Viktor-OSS Mattermost stack (docker compose)
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/viktor
+# Bring the stack up; --wait blocks until healthchecks pass (or fail).
+ExecStart=/usr/bin/docker compose --env-file .env.mattermost up -d --wait
+ExecStop=/usr/bin/docker compose --env-file .env.mattermost down
+# If the bring-up fails, systemd retries the whole unit.
+Restart=on-failure
+RestartSec=15
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target

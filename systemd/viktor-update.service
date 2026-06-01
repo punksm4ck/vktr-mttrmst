@@ -1,0 +1,10 @@
+# /etc/systemd/system/viktor-update.service
+[Unit]
+Description=Viktor-OSS controlled auto-update
+After=viktor-stack.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/viktor
+ExecStart=/opt/viktor/scripts/02_autoupdate.sh

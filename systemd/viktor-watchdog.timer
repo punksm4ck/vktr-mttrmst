@@ -1,0 +1,11 @@
+# /etc/systemd/system/viktor-watchdog.timer
+[Unit]
+Description=Run Viktor-OSS watchdog every 2 minutes
+
+[Timer]
+OnBootSec=120
+OnUnitActiveSec=120
+AccuracySec=15s
+
+[Install]
+WantedBy=timers.target

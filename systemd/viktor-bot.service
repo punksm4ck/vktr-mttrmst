@@ -1,0 +1,54 @@
+# /etc/systemd/system/viktor-bot.service
+# Runs the Python bot. Reuses your unchanged app/ core. Heavily sandboxed via
+# systemd hardening directives (self-healing layer 2 + privilege containment).
+
+[Unit]
+Description=Viktor-OSS Mattermost bot
+After=viktor-stack.service network-online.target
+Requires=viktor-stack.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=viktor
+Group=viktor
+WorkingDirectory=/opt/viktor
+EnvironmentFile=/opt/viktor/.env
+ExecStart=/opt/viktor/.venv/bin/python -m app.mattermost_main
+
+# --- self-healing ---
+Restart=always
+RestartSec=5
+# If it crash-loops, back off rather than hammering
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+# --- hardening sandbox (principle of least privilege) ---
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+# The only writable paths the bot needs: its own dir for the SQLite DB + logs
+ReadWritePaths=/opt/viktor
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+CapabilityBoundingSet=
+AmbientCapabilities=
+# Resource ceiling so a runaway can't exhaust the host
+MemoryMax=512M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

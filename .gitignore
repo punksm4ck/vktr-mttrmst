@@ -1,0 +1,53 @@
+# ============================================================
+# Viktor-OSS — .gitignore
+# NEVER commit secrets. These patterns keep credentials out of git.
+# ============================================================
+
+# --- Secrets & credentials (CRITICAL — never commit) ---
+.env
+.env.*
+!.env.example
+!.env.mattermost.example
+*.env
+google_token.json
+google_client_secret.json
+client_secret*.json
+*token*.json
+*credentials*.json
+*secret*.json
+
+# --- Databases & runtime state ---
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+guardian_state.json
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# --- Logs & audit ---
+logs/
+audit/
+*.log
+
+# --- OS / editor cruft ---
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# --- Docker volumes / local data ---
+volumes/
+data/
+postgres-data/
+mattermost-data/
