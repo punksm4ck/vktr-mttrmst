@@ -33,7 +33,7 @@ brief and monitors your websites.
 ## Quick start
 
 ```bash
-git clone https://github.com/punksm4ck/viktor-oss.git
+git clone https://github.com/punksm4ck/vktr-mttrmst.git
 cd viktor-oss
 
 # 1. Configure secrets (copy the examples, fill in YOUR keys)
